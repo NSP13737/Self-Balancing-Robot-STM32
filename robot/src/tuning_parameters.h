@@ -2,9 +2,9 @@
 #define TUNING_PARAMETERS_H
 
 /* Control allocation gains. */
-#define TUNING_KP 1.2f
+#define TUNING_KP 1.8f
 //#define TUNING_INTEGRATOR_SCALAR 2.27272727273f
-#define TUNING_INTEGRATOR_SCALAR 8.02918f
+#define TUNING_INTEGRATOR_SCALAR 12.04f
 
 /* Shared control and sampling period. Keep integral/state-space gains tuned for this period. */
 #define TUNING_SAMPLE_PERIOD_MS 5U
@@ -36,16 +36,17 @@
 // #define TUNING_CTRL_MK_3 3.0604f
 
 // New derived K vals
-// #define TUNING_CTRL_MK_0 8.8508f
-// #define TUNING_CTRL_MK_1 18.209f
-// #define TUNING_CTRL_MK_2 40.948f
-// #define TUNING_CTRL_MK_3 1.7863f
-
-//Testing other combos
-#define TUNING_CTRL_MK_0 3.0f
+#define TUNING_CTRL_MK_0 8.8508f
 #define TUNING_CTRL_MK_1 18.209f
 #define TUNING_CTRL_MK_2 40.948f
 #define TUNING_CTRL_MK_3 1.7863f
+
+//Testing other combos
+// #define GAIN 1.5f
+// #define TUNING_CTRL_MK_0 0.00f
+// #define TUNING_CTRL_MK_1 14.54f
+// #define TUNING_CTRL_MK_2 52.212f
+// #define TUNING_CTRL_MK_3 10.1143f
 
 #define TUNING_CTRL_AZ_0 0.005f
 #define TUNING_CTRL_AZ_1 0.0f
@@ -53,10 +54,10 @@
 #define TUNING_CTRL_AZ_3 1.0f
 
 /* Logged for verification only; these values do not affect control. */
-#define TUNING_Q_DIAG_0 10.0f
+#define TUNING_Q_DIAG_0 0.00001f
 #define TUNING_Q_DIAG_1 1.0f
 #define TUNING_Q_DIAG_2 1.0f
 #define TUNING_Q_DIAG_3 1.0f
-#define TUNING_R 0.3f
+#define TUNING_R 0.1f
 
 #endif

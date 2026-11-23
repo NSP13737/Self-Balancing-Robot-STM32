@@ -6,7 +6,7 @@ clear classDCMotor
 %% Flag: set to true/false to include/exclude the linearized simulation
 runLinearSim = false;
 
-PIL_bool = 1;
+PIL_bool = 0;
 read_integrator_z_val = 0;
 
 if PIL_bool
@@ -33,7 +33,7 @@ balancingRobot.Jw = 0.339; %avged between motors from free spin test
 balancingRobot.l = 0.1 - (0.065/2);
 balancingRobot.r = 0.065/2;
 balancingRobot.g = 9.8;
-balancingRobot.b_phi = 0.3;
+balancingRobot.b_phi = 0.01;
 balancingRobot.b_theta = 0.0035897;
 
 %% Define linearized robot object and assign the same parameters (Task 1.3 f)
@@ -76,8 +76,8 @@ T = 1/200;
 C_r = [1 0 0];
 D_r = 0;
 
-Q_int = diag([10 1 1 1])
-R = 0.3
+Q_int = diag([0.00001 1 1 1])
+R = 0.1
 N_int = zeros(4,1);
 N = zeros(4,1);
 
@@ -86,7 +86,7 @@ controllerBalancingRobot.controlInit_reference_integrator(balancingRobotLin.A(),
 
 %% Solve ODE
 t_sim = [0:T:10];
-x0 = [0; 3*pi/180; 0]; % [phi; theta; p_theta]
+x0 = [180*pi/180; 3*pi/180; 0]; % [phi; theta; p_theta]
 xm0 = [0;0]; %initial motor states [lambda; omega_m]
 wheel_vel = 0;
 

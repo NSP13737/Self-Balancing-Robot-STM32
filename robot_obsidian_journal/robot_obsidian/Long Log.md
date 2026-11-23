@@ -187,3 +187,10 @@ On this one it got the wheels out from under itself, but the wheels didn't chang
 
 
 Okay, right now I think my issue is that I'm using the simulated optimized value of ~8 for the component of the K matrix corresponding to the wheel position. In the sim this works, because the wheels don't move very far at all, but in real life they move pretty far before the body of the robot catches up, and at that point the weight of the wheel position matters so much that it just keeps going that way, even if the wheels get under the robot
+
+I changed Q to weight the position of the wheels much less, which works in the sim, but still not in real life
+- Getting same issue where wheels get out from under it, but it doesn't start going back the other way
+![[Pasted image 20261119143610.png]]
+![[Pasted image 20261119143621.png]]
+
+We can see that even at a simulated starting wheel angle of 180deg, the sim just completely breaks down. In the real word, the robot can get to like two full revs before the wheels get under it
