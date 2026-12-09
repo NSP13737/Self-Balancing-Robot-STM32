@@ -29,7 +29,7 @@ balancingRobot = classBalancingRobotFlow;
 balancingRobot.mc = 0.833;
 balancingRobot.Jc = 0.0056385; %from swing test
 balancingRobot.mw = 0.0473*2; %wheel mass
-balancingRobot.Jw = 0.339; %avged between motors from free spin test
+balancingRobot.Jw = 0.0339; %avged between motors from free spin test
 balancingRobot.l = 0.1 - (0.065/2);
 balancingRobot.r = 0.065/2;
 balancingRobot.g = 9.8;
@@ -86,7 +86,7 @@ controllerBalancingRobot.controlInit_reference_integrator(balancingRobotLin.A(),
 
 %% Solve ODE
 t_sim = [0:T:10];
-x0 = [180*pi/180; 3*pi/180; 0]; % [phi; theta; p_theta]
+x0 = [0; 3*pi/180; 0]; % [phi; theta; p_theta]
 xm0 = [0;0]; %initial motor states [lambda; omega_m]
 wheel_vel = 0;
 

@@ -23,8 +23,8 @@ classdef classBalancingRobotFlow
             C = obj.Jc + obj.mc*obj.l^2;
             
             % Compute A_new and B_new parameters
-            A_new = 1 ./ (A + 2*B + C);
-            B_new = (A + B) ./ (A + 2*B + C);
+            A_new = 1 ./ (A + 2*B + C)
+            B_new = (A + B) ./ (A + 2*B + C)
             
             % Evaluate thetaDot
             thetaDot = A_new.*ptheta - B_new.*omega;

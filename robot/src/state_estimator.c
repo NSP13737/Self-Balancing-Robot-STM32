@@ -20,7 +20,7 @@ static const float process_noise[3][3] = {
 
 // Using updated angle variance
 static const float measurement_noise[2][2] = {
-    {0.052f, 0.0f},
+    {0.0729f, 0.0f},
     {0.0f, 2.5772e-06f}
 };
 
